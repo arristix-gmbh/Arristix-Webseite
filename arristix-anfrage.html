@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt anfragen · arristix</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/latin-800-italic.css">
+<style>
+:root {
+  --bg: #faf9f7; --cream: #f5f3ef; --ink: #111113; --muted: #635d64;
+  --pink: #ff2e7e; --border: #e6e0db; --rose: #fff0f5;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #b31954; outline-offset: 4px; }
+header { border-bottom: 1px solid var(--border); }
+.header-inner, main { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.header-inner { padding-block: 19px; }
+.brand { color: inherit; text-decoration: none; font: italic 800 26px Poppins, system-ui, sans-serif; letter-spacing: -.07em; }
+.brand span { color: var(--pink); }
+main {
+  display: grid; grid-template-columns: 1.18fr 1fr; gap: clamp(32px, 6vw, 88px);
+  align-items: start; padding-block: clamp(38px, 7vw, 96px);
+}
+h1, h2 { font-family: Poppins, system-ui, sans-serif; font-weight: 600; }
+h1 { font-size: clamp(32px, 4.1vw, 56px); letter-spacing: -.055em; line-height: 1.12; margin: 0 0 24px; }
+.progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 9px 0 30px; }
+.progress span { height: 4px; border-radius: 6px; background: var(--border); }
+.progress span.filled { background: var(--pink); }
+.counter, .hint, small { color: var(--muted); }
+.counter { font-size: .9rem; }
+fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+legend, .question { font: 600 clamp(20px, 2.3vw, 26px)/1.3 Poppins, system-ui, sans-serif; letter-spacing: -.035em; padding: 0; margin: 0 0 16px; }
+.option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--border); border-radius: 13px; padding: 12px 16px;
+  min-height: 52px; margin-block-end: 8px; background: #fff; cursor: pointer;
+}
+.option:hover, .option:has(input:checked) { border-color: var(--pink); background: var(--rose); }
+.option input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: #b31954; margin: 0; }
+.field { display: grid; gap: 6px; margin: 0 0 13px; }
+.field input, textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 11px 13px; color: var(--ink); }
+textarea { resize: vertical; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.hint { margin: -5px 0 12px; font-size: .92rem; }
+.actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--border); }
+.actions button, .restart { border: 0; border-radius: 999px; padding: 11px 18px; min-height: 44px; }
+.back { background: transparent; color: var(--ink); padding-inline-start: 0 !important; }
+.next, .restart { background: var(--ink); color: white; margin-inline-start: auto; }
+.next:hover, .restart:hover { background: #333036; }
+.error { color: #9a174a; margin: 8px 0 0; }
+.testimonials {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  min-height: 465px; padding: clamp(22px, 3.3vw, 45px);
+  border: 1px solid var(--border); border-radius: 22px;
+  background: radial-gradient(ellipse at 95% 100%, #f9cbdd 0, transparent 57%), var(--cream);
+}
+.testimonials h2 { font-size: 17px; letter-spacing: -.02em; margin: 0 0 24px; }
+.testimonial-window { overflow: hidden; }
+.quote-mark { display: block; font: 600 78px/.7 Georgia, serif; color: var(--pink); margin-top: 12px; }
+blockquote { margin: 0 0 22px; font: 600 clamp(22px, 2.8vw, 36px)/1.24 Poppins, system-ui, sans-serif; letter-spacing: -.05em; }
+.person { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.person small { display: block; }
+.switcher img { display: block; width: 100%; height: 36px; object-fit: contain; }
+.switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: auto; }
+.switcher button { position: relative; overflow: hidden; min-height: 56px; padding: 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--ink); background: #fff9; }
+.testimonial-progress { position: absolute; inset: auto 0 0; height: 2px; background: rgba(255,46,126,.42); transform: scaleX(0); transform-origin: left; }
+.switcher button[aria-pressed="true"] { border-color: var(--ink); background: white; }
+@media (max-width: 780px) { main { grid-template-columns: 1fr; } .testimonials { min-height: 340px; } }
+@media (max-width: 400px) { .header-inner, main { width: calc(100% - 32px); } .fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="header-inner"><a class="brand" href="index.html" aria-label="arristix Startseite">arristix<span>.</span></a></div></header>
+<main>
+  <section aria-labelledby="page-title">
+    <h1 id="page-title">Projekt anfragen<span style="color: var(--pink)">.</span></h1>
+    <form id="inquiry">
+      <div id="counter" class="counter" role="status">Schritt 1 von 4</div>
+      <div class="progress" aria-hidden="true"><span class="filled"></span><span></span><span></span><span></span></div>
+      <fieldset>
+        <legend tabindex="-1">Was möchtest du mit Social Media erreichen?</legend>
+        <label class="option">Mehr Sichtbarkeit <input type="radio" name="goal" value="visibility" required></label>
+        <label class="option">Mehr Anfragen oder Verkäufe <input type="radio" name="goal" value="sales"></label>
+        <label class="option">Mehr Bewerbungen <input type="radio" name="goal" value="recruiting"></label>
+        <label class="option">Unsere Marke stärken <input type="radio" name="goal" value="brand"></label>
+        <label class="option">Ein Angebot, einen Launch oder einen Event bewerben <input type="radio" name="goal" value="campaign"></label>
+        <label class="option">Etwas anderes <input type="radio" name="goal" value="other"></label>
+      </fieldset>
+      <fieldset hidden disabled aria-describedby="support-hint">
+        <legend tabindex="-1">Wobei wünschst du dir Unterstützung?</legend>
+        <p id="support-hint" class="hint">Du kannst mehrere Antworten wählen.</p>
+        <label class="option">Strategie und frische Content-Ideen <input type="checkbox" name="support" value="strategy"></label>
+        <label class="option">Content-Produktion (Dreh, Equipment und Schnitt) <input type="checkbox" name="support" value="content"></label>
+        <label class="option">Laufende Social-Media-Betreuung <input type="checkbox" name="support" value="management"></label>
+        <label class="option">Mehr Kapazität, weil uns die Zeit fehlt <input type="checkbox" name="support" value="capacity"></label>
+        <label class="option">Know-how und Beratung fürs eigene Team <input type="checkbox" name="support" value="coaching"></label>
+        <label class="option">Unterstützung bei Social-Media-Werbung <input type="checkbox" name="support" value="ads"></label>
+        <label class="option">Unterstützung bei einem einzelnen Projekt oder einer Kampagne <input type="checkbox" name="support" value="project"></label>
+        <label class="option">Ich bin noch unsicher <input type="checkbox" name="support" value="unsure"></label>
+        <p class="error" id="support-error" role="alert" hidden>Bitte wähle mindestens eine Antwort.</p>
+      </fieldset>
+      <fieldset hidden disabled>
+        <legend tabindex="-1">Wo steht ihr aktuell?</legend>
+        <label class="option">Wir starten gerade <input type="radio" name="stage" value="starting" required></label>
+        <label class="option">Wir posten gelegentlich <input type="radio" name="stage" value="occasionally"></label>
+        <label class="option">Wir posten regelmässig und wollen mehr daraus machen <input type="radio" name="stage" value="regularly"></label>
+        <label class="option">Wir haben ein eigenes Marketingteam und suchen punktuell Unterstützung <input type="radio" name="stage" value="inhouse"></label>
+        <label class="field">Website oder Social-Media-Profil (optional)
+          <input name="profile" type="text" autocomplete="url" placeholder="z. B. arristix.ch oder @arristix">
+        </label>
+      </fieldset>
+      <fieldset hidden disabled>
+        <legend tabindex="-1">Wie erreichen wir dich?</legend>
+        <div class="fields">
+          <label class="field">Name <input name="name" autocomplete="name" required></label>
+          <label class="field">Unternehmen <input name="company" autocomplete="organization" required></label>
+          <label class="field">E-Mail <input name="email" type="email" autocomplete="email" required></label>
+          <label class="field">Telefon (optional) <input name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field">Kommentar (optional) <textarea name="message" rows="2"></textarea></label>
+        <p class="hint" id="preview-hint">Vorschau: Deine Angaben werden nicht übermittelt.</p>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="back" id="back" hidden>← Zurück</button>
+        <button type="submit" class="next" id="next">Weiter →</button>
+      </div>
+    </form>
+    <div id="complete" hidden>
+      <h2 class="question" tabindex="-1">Du hast alle vier Schritte abgeschlossen.</h2>
+      <p>In der Vorschau wurde keine Anfrage verschickt.</p>
+      <button class="restart" type="button">Erneut starten</button>
+    </div>
+  </section>
+  <aside class="testimonials" aria-labelledby="testimonials-title">
+    <h2 id="testimonials-title">Kundenstimmen</h2>
+    <div class="testimonial-window">
+      <div id="testimonial" aria-live="off">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>«Das Team von arristix ist jung und dynamisch. Wir können genau sagen, was wir wollen, und sie setzen es so um.»</blockquote>
+        <div class="person"><div><strong>Silas Bleisch</strong><small>Event- &amp; Vertriebsteam, ArboPark · sinngemäss</small></div></div>
+      </div>
+    </div>
+    <div class="switcher" role="group" aria-label="Kundenstimme auswählen">
+      <button type="button" aria-pressed="true" aria-controls="testimonial"><img src="testimonial-logos/arbopark-arbon.png" alt="ArboPark"></button>
+      <button type="button" aria-pressed="false" aria-controls="testimonial"><img src="testimonial-logos/hoher-kasten.png" alt="Hoher Kasten"></button>
+      <button type="button" aria-pressed="false" aria-controls="testimonial"><img src="testimonial-logos/paeddysport.png" alt="PäddySport"></button>
+    </div>
+  </aside>
+</main>
+<script>
+const submissionEndpoint = ''; // Bereitgestellte Apps-Script-Web-App (/exec).
+const form = document.getElementById('inquiry');
+let requestId;
+document.getElementById('preview-hint').hidden = Boolean(submissionEndpoint);
+const steps = [...form.querySelectorAll('fieldset')];
+const progress = [...form.querySelectorAll('.progress span')];
+const counter = document.getElementById('counter');
+const back = document.getElementById('back');
+const next = document.getElementById('next');
+const complete = document.getElementById('complete');
+const supportError = document.getElementById('support-error');
+const supportOptions = [...form.querySelectorAll('[name="support"]')];
+let current = 0;
+
+function showStep(index) {
+  current = index;
+  steps.forEach((step, position) => {
+    step.hidden = step.disabled = position !== index;
+    progress[position].classList.toggle('filled', position <= index);
+  });
+  counter.textContent = 'Schritt ' + (index + 1) + ' von ' + steps.length;
+  back.hidden = index === 0;
+  next.textContent = index === steps.length - 1 ? (submissionEndpoint ? 'Anfrage senden' : 'Vorschau abschliessen') : 'Weiter →';
+  steps[index].querySelector('legend').focus();
+}
+
+back.addEventListener('click', () => showStep(current - 1));
+supportOptions.forEach(option => {
+  option.addEventListener('change', () => {
+    if (option.checked) {
+      supportError.hidden = true;
+      supportOptions.forEach(other => {
+        if ((other.value === 'unsure') !== (option.value === 'unsure')) other.checked = false;
+      });
+    }
+  });
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (current === 1 && !supportOptions.some(option => option.checked)) {
+    supportError.hidden = false;
+    supportOptions[0].focus();
+    return;
+  }
+  if (current < steps.length - 1) {
+    showStep(current + 1);
+    return;
+  }
+  if (submissionEndpoint) {
+    requestId ??= crypto.randomUUID();
+    for (const step of steps) step.disabled = false;
+    const data = new FormData(form);
+    for (const step of steps) step.disabled = step.hidden;
+    data.set('requestId', requestId);
+
+    const submission = document.createElement('form');
+    submission.hidden = true;
+    submission.method = 'post';
+    submission.action = submissionEndpoint;
+    for (const [name, value] of data) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      submission.append(input);
+    }
+    document.body.append(submission);
+    submission.submit();
+    return;
+  }
+  form.hidden = true;
+  complete.hidden = false;
+  complete.querySelector('h2').focus();
+});
+
+complete.querySelector('button').addEventListener('click', () => {
+  form.reset();
+  supportError.hidden = true;
+  complete.hidden = true;
+  form.hidden = false;
+  showStep(0);
+});
+
+const quotes = [
+  { text: 'Das Team von arristix ist jung und dynamisch. Wir können genau sagen, was wir wollen, und sie setzen es so um.', name: 'Silas Bleisch', details: 'Event- & Vertriebsteam, ArboPark · sinngemäss' },
+  { text: 'Die Content-Produktion ist für uns viel einfacher geworden. Wir kommen endlich regelmässig zum Posten.', name: 'Nina Ergens', details: 'Hoher Kasten · Platzhalter' },
+  { text: 'Die Videos kommen gut an. Die Leute haben Freude daran und sprechen uns im Laden darauf an.', name: 'Patrick Henner', details: 'PäddySport · sinngemäss' },
+];
+const testimonial = document.getElementById('testimonial');
+const quote = testimonial.querySelector('blockquote');
+const company = testimonial.querySelector('.person strong');
+const switches = [...document.querySelectorAll('.switcher button')];
+const companyDetails = testimonial.querySelector('.person small');
+const testimonialPanel = testimonial.closest('.testimonials');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let activeQuote = 0;
+const progressBar = document.createElement('span');
+progressBar.className = 'testimonial-progress';
+progressBar.setAttribute('aria-hidden', 'true');
+let rotation;
+let slide;
+
+function showQuote(index, manual = false) {
+  if (index === activeQuote) return;
+  activeQuote = index;
+  testimonial.setAttribute('aria-live', manual ? 'polite' : 'off');
+  const entry = quotes[index];
+  quote.textContent = '«' + entry.text + '»';
+  company.textContent = entry.name;
+  companyDetails.textContent = entry.details;
+  switches.forEach((button, position) => button.setAttribute('aria-pressed', position === index));
+  slide?.cancel();
+  if (!reducedMotion.matches) {
+    slide = testimonial.animate(
+      [{ transform: 'translateX(100%)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+      { duration: 380, easing: 'ease-out' }
+    );
+  }
+}
+
+function syncRotation() {
+  if (!rotation) return;
+  if (document.hidden || testimonialPanel.matches(':hover, :focus-within')) {
+    rotation.pause();
+  } else {
+    rotation.play();
+  }
+}
+
+function scheduleRotation() {
+  rotation?.cancel();
+  rotation = undefined;
+  switches[activeQuote].append(progressBar);
+  if (reducedMotion.matches) return;
+  rotation = progressBar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 5000);
+  rotation.onfinish = () => {
+    showQuote((activeQuote + 1) % quotes.length);
+    scheduleRotation();
+  };
+  syncRotation();
+}
+
+switches.forEach((button, index) => button.addEventListener('click', () => {
+  showQuote(index, true);
+  scheduleRotation();
+}));
+
+reducedMotion.addEventListener('change', scheduleRotation);
+document.addEventListener('visibilitychange', syncRotation);
+for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+  testimonialPanel.addEventListener(event, () => requestAnimationFrame(syncRotation));
+}
+scheduleRotation();
+</script>
+</body>
+</html>
