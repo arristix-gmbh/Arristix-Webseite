@@ -1810,7 +1810,8 @@ void main() {
   document.body.appendChild(wipe);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let busy = false;
-  function jump(target) {
+  function jump(target, openCase) {
+    if (openCase) target.querySelector('#moreBtn[aria-expanded="false"]')?.click();
     const html = document.documentElement, sb = html.style.scrollBehavior;
     html.style.scrollBehavior = 'auto';
     const prob = document.getElementById('probleme');
@@ -1827,11 +1828,12 @@ void main() {
     if (id && !target) return;
     e.preventDefault();
     if (busy) return;
-    if (reduced) { jump(target); return; }
+    const openCase = a.matches('.nav a[href="#case"]');
+    if (reduced) { jump(target, openCase); return; }
     busy = true;
     wipe.className = 'wipe on'; void wipe.offsetWidth; wipe.classList.add('cover');
     setTimeout(() => {
-      try { jump(target); } catch (_) {}
+      try { jump(target, openCase); } catch (_) {}
       try { history.replaceState(null, '', id ? '#' + id : location.pathname); } catch (_) {} // in Vorschau-Fenstern (iframe) nicht erlaubt – egal
       setTimeout(() => {
         wipe.classList.add('out');
