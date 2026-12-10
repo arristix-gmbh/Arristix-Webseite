@@ -146,46 +146,60 @@
 
   /* ---------- 2. Was wir machen ---------- */
   .solution .lead { max-width: 65ch; }
-  .services-carousel { --gap: 16px; --peek: clamp(22px, 4vw, 54px); margin-top: clamp(32px, 4vw, 54px); }
-  .services-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+  .services-carousel { --service-accent: #8749bd; --gap: clamp(10px, 1.3vw, 18px); margin-top: clamp(24px, 3vw, 42px); }
+  .services {
+    display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center;
+    align-items: stretch; overflow: hidden; touch-action: pan-y;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .services-window:focus-within { outline: 2px solid var(--service-accent); outline-offset: 3px; border-radius: var(--radius); }
+  .services:focus-visible { outline: none; }
+  .svc {
+    --slot: 0; --size: .9;
+    position: relative; grid-area: 1 / 1; width: 28%; min-height: clamp(240px, 23vw, 292px);
+    padding: 24px 22px; overflow: hidden;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    transform: translateX(calc(var(--slot) * (100% + var(--gap)))) scale(var(--size));
+    transition: transform .45s cubic-bezier(.2,.75,.25,1), opacity .3s, border-color .25s;
+  }
+  .svc[data-active] { --size: 1; z-index: 1; border-color: #e5d4f1; }
+  .svc[data-distant] { opacity: 0; pointer-events: none; }
+  .svc[data-wrap] { transition: none; }
+  .svc::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 24%, rgba(135,73,189,.1) 48%, transparent 70%);
+    transform: translateX(-155%);
+  }
+  @media (hover: hover) {
+    .svc:hover { border-color: #d4b6ea; }
+    .svc:hover::after { animation: service-shine .65s ease-out; }
+  }
+  @keyframes service-shine { to { transform: translateX(155%); } }
+  .svc .ic { display: block; margin: 0 0 14px auto; width: 28px; height: 28px; color: var(--service-accent); }
+  .svc h3 { font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.02em; line-height: 1.12; }
+  .svc p { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+  .services-controls { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: 12px; margin-top: 15px; }
+  .services-controls [data-service-direction="-1"] { grid-column: 2; }
+  .services-pause { justify-self: start; }
+  .services-controls button[hidden] { display: none; }
   .services-controls button {
     width: 44px; height: 44px; display: grid; place-items: center;
-    background: var(--white); color: var(--ink); border: 1px solid var(--line);
-    border-radius: 50%; font: inherit; font-size: 22px; cursor: pointer;
+    background: var(--white); color: var(--service-accent); border: 1px solid var(--line);
+    border-radius: 50%; font: inherit; font-size: 21px; cursor: pointer;
   }
-  .services-controls button:not(:disabled):hover { border-color: var(--ink); }
-  .services-controls button:disabled { opacity: .35; cursor: default; }
-  .services-window { position: relative; }
-  .services-window::before, .services-window::after {
-    content: ''; position: absolute; inset-block: 0; width: var(--peek); z-index: 1;
-    pointer-events: none; opacity: 0; transition: opacity .2s;
-  }
-  .services-window::before { inset-inline-start: 0; background: linear-gradient(to right, var(--bg), transparent); }
-  .services-window::after { inset-inline-end: 0; background: linear-gradient(to left, var(--bg), transparent); }
-  .services-window.has-prev::before, .services-window.has-next::after { opacity: 1; }
-  .services {
-    display: flex; gap: var(--gap); overflow-x: auto; scrollbar-width: none;
-    scroll-snap-type: x mandatory; scroll-padding-inline: var(--peek);
-  }
-  .services:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-  .services::-webkit-scrollbar { display: none; }
-  .svc {
-    position: relative; display: flex; flex-direction: column;
-    flex: 0 0 calc((100% - 2 * var(--gap) - 2 * var(--peek)) / 3);
-    min-height: clamp(300px, 29vw, 390px); scroll-snap-align: start;
-    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 28px 24px; transition: border-color .25s;
-  }
-  .svc:hover { border-color: rgba(17,17,19,.2); }
-  .svc .ic { position: absolute; top: 26px; right: 24px; width: 30px; height: 30px; opacity: .85; }
-  .svc h3 { margin-top: clamp(64px, 6vw, 84px); font-weight: 600; font-size: clamp(22px, 1.9vw, 27px); letter-spacing: -0.02em; line-height: 1.1; }
-  .svc p { margin-top: 12px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
-  @media (max-width: 900px) {
-    .svc { flex-basis: calc((100% - var(--gap) - 2 * var(--peek)) / 2); }
-  }
-  @media (max-width: 600px) {
-    .services-carousel { --gap: 12px; }
-    .svc { flex-basis: calc(100% - var(--gap) - var(--peek)); min-height: 295px; }
+  .services-controls button:hover { border-color: var(--service-accent); }
+  .services-controls button:focus-visible { outline: 2px solid var(--service-accent); outline-offset: 3px; }
+  .services-dots { display: flex; align-items: center; gap: 7px; }
+  .services-dots span { width: 6px; height: 6px; border-radius: 50%; background: #dfcee9; }
+  .services-dots [data-active] { width: 8px; height: 8px; background: var(--service-accent); }
+  .services-timer { height: 2px; width: 86px; margin: 8px auto 0; background: #ebdeef; overflow: hidden; border-radius: 999px; }
+  .services-timer span { display: block; height: 100%; background: var(--service-accent); transform: scaleX(0); transform-origin: left; }
+  .services-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 900px) { .svc { width: 36%; } }
+  @media (max-width: 600px) { .svc { width: 75%; min-height: 230px; padding: 20px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .svc { transition: none; }
+    .svc:hover::after { animation: none; }
   }
 
   /* ---------- 3. Kunden-Logos (Drift Wall) ---------- */
@@ -343,22 +357,22 @@
   section#projekte { padding-bottom: clamp(28px, 4vw, 54px); }
   section.case { padding-block: clamp(24px, 3vw, 42px); }
   .case + section.client-stories { padding-top: clamp(30px, 5vw, 65px); }
+  .case-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; }
   .case-feature {
     position: relative; isolation: isolate; display: grid;
     grid-template-columns: 1fr 1fr; align-items: center;
-    min-height: 286px; background: var(--bg);
-    border: 1px solid var(--line); border-radius: var(--radius);
+    min-height: 286px;
   }
   .case-feature-photo {
     position: absolute; z-index: -1; inset: 0 0 0 auto; width: 58%; height: 100%;
-    object-fit: cover; object-position: center 49%; border-radius: 0 var(--radius) var(--radius) 0;
+    object-fit: cover; object-position: center 49%;
     mask-image: linear-gradient(to left, #000 56%, transparent 100%);
   }
   .case-feature-copy { grid-column: 1; padding: clamp(20px, 3vw, 40px); text-align: left; }
   .case-feature-copy h2 { max-width: 21ch; font-size: clamp(27px, 3.3vw, 47px); }
   .case-feature-copy .lead { margin-top: 12px; font-size: clamp(15px, 1.4vw, 18px); }
   .case-feature-copy .more-btn { margin-top: 16px; padding: 10px 16px; }
-  .case-details { padding: clamp(18px, 3vw, 36px) 0 0; }
+  .case-details { padding: 0 clamp(20px, 3vw, 40px) clamp(24px, 4vw, 46px); }
   .case-details .kpis { margin-top: 22px; }
   .case-details .kpi, .case-details .chart-card, .case-details .steps li { background: var(--white); }
   @media (max-width: 700px) {
@@ -597,25 +611,21 @@
     <p class="lead reveal">Wir sind ein junges Team aus Strategie, Gestaltung, Videoproduktion und Technik. Wir entwickeln uns laufend weiter und stellen für euer Projekt die passenden Fähigkeiten zusammen.</p>
 
     <div class="services-carousel">
-      <div class="services-controls" role="group" aria-label="Leistungen durchblättern">
-        <button type="button" data-service-direction="-1" aria-label="Vorherige Leistung" aria-controls="services-track" disabled>←</button>
-        <button type="button" data-service-direction="1" aria-label="Nächste Leistung" aria-controls="services-track">→</button>
-      </div>
       <div class="services-window">
         <div class="services" id="services-track" role="region" aria-label="Leistungsangebote" tabindex="0">
-          <article class="svc">
+          <article class="svc" data-active>
             <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>
             <h3>Videoproduktion</h3>
             <p>Vom Eventfilm bis zum Produktvideo: Wir konzipieren, drehen und schneiden. Wenn ihr selbst weiterschneiden möchtet, liefern wir euch auch das Videomaterial.</p>
           </article>
           <article class="svc">
             <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-            <h3>Paid Ads</h3>
+            <h3>Werbekampagnen</h3>
             <p>Wir entwickeln Anzeigen für Instagram und Facebook, setzen die Kampagnen auf und optimieren sie anhand eurer Ziele, etwa mehr Anfragen, Verkäufe oder Anmeldungen.</p>
           </article>
           <article class="svc">
             <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z"/></svg>
-            <h3>Organischer Social-Media-Content</h3>
+            <h3>Social Media Content</h3>
             <p>Wir entwickeln Formate für eure Kanäle, schreiben Skripte und produzieren Reels und Posts. Auf Wunsch übernehmen wir auch die laufende Veröffentlichung.</p>
           </article>
           <article class="svc">
@@ -635,6 +645,14 @@
           </article>
         </div>
       </div>
+      <div class="services-controls" role="group" aria-label="Leistungen durchblättern">
+        <button type="button" data-service-direction="-1" aria-label="Vorherige Leistung" aria-controls="services-track">←</button>
+        <div class="services-dots" aria-hidden="true"></div>
+        <button type="button" data-service-direction="1" aria-label="Nächste Leistung" aria-controls="services-track">→</button>
+        <button type="button" class="services-pause" aria-label="Automatischen Wechsel pausieren" aria-controls="services-track">Ⅱ</button>
+      </div>
+      <div class="services-timer" aria-hidden="true"><span></span></div>
+      <p class="services-status" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -666,56 +684,58 @@
 <!-- ============ 5. CASE STUDY ============ -->
 <section class="block case" id="case">
   <div class="wrap">
-    <article class="case-feature">
-      <img class="case-feature-photo" src="hoher-kasten-gipfel.png" width="900" height="675" loading="lazy" alt="Der Gipfel des Hohen Kastens mit Drehrestaurant und Bergstation">
-      <div class="case-feature-copy">
-        <img class="case-logo" id="caseLogo" alt="">
-        <h2>3,47 Mio. organische Views für den Hohen Kasten.</h2>
-        <p class="lead">So lief die Zusammenarbeit auf Instagram und Facebook.</p>
-        <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="caseDetails">
-          <span>Mehr dazu</span>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
+    <article class="case-card">
+      <div class="case-feature">
+        <img class="case-feature-photo" src="hoher-kasten-gipfel.png" width="900" height="675" loading="lazy" alt="Der Gipfel des Hohen Kastens mit Drehrestaurant und Bergstation">
+        <div class="case-feature-copy">
+          <img class="case-logo" id="caseLogo" alt="">
+          <h2>3,47 Mio. organische Views für den Hohen Kasten.</h2>
+          <p class="lead">So lief die Zusammenarbeit auf Instagram und Facebook.</p>
+          <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="caseDetails">
+            <span>Mehr dazu</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="case-details" id="caseDetails" hidden>
+        <h3 class="case-sub" id="caseTitle" style="margin-top:0"></h3>
+        <p id="casePeriod"></p>
+        <span class="badge" id="caseBadge">Monatswerte folgen</span>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="charts">
+          <div class="chart-card reveal">
+            <h4 id="folTitle">Follower über die Zeit</h4>
+            <div class="sub" id="folSub"></div>
+            <div class="chart" id="folChart"></div>
+            <button class="table-toggle" data-for="folTable">Als Tabelle anzeigen</button>
+            <table class="data-table" id="folTable"></table>
+          </div>
+          <div class="chart-card reveal">
+            <h4 id="clkTitle">Link-Klicks pro Monat</h4>
+            <div class="sub" id="clkSub"></div>
+            <div class="chart" id="clkChart"></div>
+            <button class="table-toggle" data-for="clkTable">Als Tabelle anzeigen</button>
+            <table class="data-table" id="clkTable"></table>
+          </div>
+        </div>
+        <p class="footnote" id="caseFoot">* November umfasst nur den Zeitraum bis zum 16.11.2026.</p>
+
+        <div class="collab-grid">
+          <div>
+            <h3 class="case-sub" style="margin-top:0">Verlauf der Zusammenarbeit</h3>
+            <ol class="steps" id="steps"></ol>
+          </div>
+          <div>
+            <h3 class="case-sub" style="margin-top:0">Referenzvideo</h3>
+            <div class="ref-video" id="refVideo"></div>
+            <p class="ref-cap" id="refCap"></p>
+          </div>
+        </div>
+        <p class="source" id="caseSource"></p>
       </div>
     </article>
-    <div class="case-details" id="caseDetails" hidden>
-      <h3 class="case-sub" id="caseTitle" style="margin-top:0"></h3>
-      <p id="casePeriod"></p>
-      <span class="badge" id="caseBadge">Monatswerte folgen</span>
-
-      <div class="kpis" id="kpis"></div>
-
-      <div class="charts">
-        <div class="chart-card reveal">
-          <h4 id="folTitle">Follower über die Zeit</h4>
-          <div class="sub" id="folSub"></div>
-          <div class="chart" id="folChart"></div>
-          <button class="table-toggle" data-for="folTable">Als Tabelle anzeigen</button>
-          <table class="data-table" id="folTable"></table>
-        </div>
-        <div class="chart-card reveal">
-          <h4 id="clkTitle">Link-Klicks pro Monat</h4>
-          <div class="sub" id="clkSub"></div>
-          <div class="chart" id="clkChart"></div>
-          <button class="table-toggle" data-for="clkTable">Als Tabelle anzeigen</button>
-          <table class="data-table" id="clkTable"></table>
-        </div>
-      </div>
-      <p class="footnote" id="caseFoot">* November umfasst nur den Zeitraum bis zum 16.11.2026.</p>
-
-      <div class="collab-grid">
-        <div>
-          <h3 class="case-sub" style="margin-top:0">Verlauf der Zusammenarbeit</h3>
-          <ol class="steps" id="steps"></ol>
-        </div>
-        <div>
-          <h3 class="case-sub" style="margin-top:0">Referenzvideo</h3>
-          <div class="ref-video" id="refVideo"></div>
-          <p class="ref-cap" id="refCap"></p>
-        </div>
-      </div>
-      <p class="source" id="caseSource"></p>
-    </div>
   </div>
 </section>
 
@@ -1219,34 +1239,92 @@ void main() {
   /* ---------- Leistungen horizontal durchblättern ---------- */
   (() => {
     const track = document.getElementById('services-track');
-    const frame = track.closest('.services-window');
-    const controls = [...track.closest('.services-carousel').querySelectorAll('[data-service-direction]')];
-    const [previous, next] = controls;
-    const firstCard = track.firstElementChild;
-    const secondCard = firstCard.nextElementSibling;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const carousel = track.closest('.services-carousel');
+    const cards = [...track.children];
+    const count = cards.length;
+    const dotsContainer = carousel.querySelector('.services-dots');
+    const dots = cards.map(() => dotsContainer.appendChild(document.createElement('span')));
+    const timerBar = carousel.querySelector('.services-timer span');
+    const pauseButton = carousel.querySelector('.services-pause');
+    const status = carousel.querySelector('.services-status');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let rotation;
+    let paused = false;
+    let visible = false;
 
-    function updateEdges() {
-      previous.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-      frame.classList.toggle('has-prev', !previous.disabled);
-      frame.classList.toggle('has-next', !next.disabled);
+    function positionCards() {
+      cards.forEach((card, position) => {
+        const slot = (position - index + count + 2) % count - 2;
+        const previousSlot = Number(card.style.getPropertyValue('--slot'));
+        card.toggleAttribute('data-wrap', Math.abs(slot - previousSlot) > 1);
+        card.style.setProperty('--slot', slot);
+        card.toggleAttribute('data-active', slot === 0);
+        card.toggleAttribute('data-distant', Math.abs(slot) > 2);
+        card.setAttribute('aria-hidden', String(slot !== 0));
+        dots[position].toggleAttribute('data-active', slot === 0);
+      });
     }
 
-    controls.forEach(button => button.addEventListener('click', () => {
-      const step = secondCard.offsetLeft - firstCard.offsetLeft;
-      const max = track.scrollWidth - track.clientWidth;
-      const peek = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-      const direction = Number(button.dataset.serviceDirection);
-      const index = track.scrollLeft <= 2 ? 0 : Math.round((track.scrollLeft + peek) / step);
-      const target = index + direction;
-      const left = Math.min(max, Math.max(0, target * step - peek));
-      track.scrollTo({ left, behavior: motion.matches ? 'instant' : 'smooth' });
-    }));
+    function syncRotation() {
+      pauseButton.hidden = reducedMotion.matches;
+      pauseButton.textContent = paused ? '▶' : 'Ⅱ';
+      pauseButton.setAttribute('aria-label', paused ? 'Automatischen Wechsel starten' : 'Automatischen Wechsel pausieren');
+      if (!rotation) return;
+      if (paused || !visible || document.hidden || carousel.matches(':hover, :focus-within')) rotation.pause();
+      else rotation.play();
+    }
 
-    track.addEventListener('scroll', updateEdges, { passive: true });
-    new ResizeObserver(updateEdges).observe(track);
-    updateEdges();
+    function scheduleRotation() {
+      rotation?.cancel();
+      rotation = undefined;
+      if (!reducedMotion.matches) {
+        rotation = timerBar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 5000);
+        rotation.onfinish = () => move(1);
+      }
+      syncRotation();
+    }
+
+    function move(direction, manual = false) {
+      index = (index + direction + count) % count;
+      positionCards();
+      if (manual) status.textContent = cards[index].querySelector('h3').textContent + ' (' + (index + 1) + ' von ' + count + ')';
+      scheduleRotation();
+    }
+
+    carousel.querySelectorAll('[data-service-direction]').forEach(button => {
+      button.addEventListener('click', () => move(Number(button.dataset.serviceDirection), true));
+    });
+    pauseButton.addEventListener('click', () => {
+      paused = !paused;
+      syncRotation();
+    });
+    track.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1, true);
+    });
+    let touchStart;
+    track.addEventListener('touchstart', event => { touchStart = event.touches[0]; }, { passive: true });
+    track.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStart.clientX;
+      const dy = touch.clientY - touchStart.clientY;
+      touchStart = undefined;
+      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? -1 : 1, true);
+    }, { passive: true });
+    reducedMotion.addEventListener('change', scheduleRotation);
+    document.addEventListener('visibilitychange', syncRotation);
+    ['pointerenter', 'pointerleave', 'focusin', 'focusout'].forEach(event => {
+      carousel.addEventListener(event, () => requestAnimationFrame(syncRotation));
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncRotation();
+    }, { threshold: .2 }).observe(track);
+    positionCards();
+    scheduleRotation();
   })();
 
 
