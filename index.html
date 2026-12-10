@@ -145,21 +145,19 @@
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
   /* ---------- 2. Was wir machen ---------- */
-  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(48px, 6vw, 88px); }
+  .solution .lead { max-width: 65ch; }
+  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 4vw, 54px); }
   .svc {
     position: relative; background: var(--white); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 30px 28px 28px;
-    display: flex; flex-direction: column; min-height: 320px;
+    display: flex; flex-direction: column; min-height: 220px;
     transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
   }
   .svc:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgba(17,17,19,.25); border-color: rgba(17,17,19,.14); }
-  .svc .num { font-family: 'Poppins', system-ui, sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; color: var(--pink); }
   .svc .ic { position: absolute; top: 26px; right: 26px; width: 30px; height: 30px; opacity: .85; }
-  .svc h3 { margin-top: clamp(56px, 7vw, 104px); padding-top: 0; font-weight: 600; font-size: clamp(22px, 1.9vw, 27px); letter-spacing: -0.02em; line-height: 1.1; }
+  .svc h3 { margin-top: 50px; padding-top: 0; font-weight: 600; font-size: clamp(22px, 1.9vw, 27px); letter-spacing: -0.02em; line-height: 1.1; }
   .svc p { margin-top: 12px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 18px; }
-  .tags span { font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; background: #fff0f5; color: #b3125a; }
-  @media (max-width: 1040px) { .services { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) { .services { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .services { grid-template-columns: 1fr; } .svc { min-height: 0; } }
 
   /* ---------- 3. Kunden-Logos (Drift Wall) ---------- */
@@ -567,28 +565,39 @@
 <!-- ============ 2. WAS WIR MACHEN ============ -->
 <section class="block solution" id="leistungen">
   <div class="wrap">
-    <h2 class="split-reveal">Was wir für euch machen.</h2>
+    <h2 class="split-reveal">Unser Lösungsansatz in Kurzform.</h2>
+    <p class="lead reveal">Wir sind ein junges Team aus Strategie, Gestaltung, Videoproduktion und Technik. Wir entwickeln uns laufend weiter und stellen für euer Projekt die passenden Fähigkeiten zusammen.</p>
 
     <div class="services">
       <article class="svc reveal">
-        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z"/></svg>
-        <h3>Organischer Content</h3>
-        <p>Wir entwickeln und produzieren Reels und Posts, die zu euch passen. So bleibt ihr auf Social Media präsent und erreicht neue Leute.</p>
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>
+        <h3>Videoproduktion</h3>
+        <p>Vom Eventfilm bis zum Produktvideo: Wir konzipieren, drehen und schneiden. Wenn ihr selbst weiterschneiden möchtet, liefern wir euch auch das Videomaterial.</p>
       </article>
       <article class="svc reveal">
         <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
         <h3>Paid Ads</h3>
-        <p>Wir erstellen Anzeigen, schalten sie gezielt auf Instagram und Facebook und optimieren sie anhand der Ergebnisse.</p>
+        <p>Wir entwickeln Anzeigen für Instagram und Facebook, setzen die Kampagnen auf und optimieren sie anhand eurer Ziele, etwa mehr Anfragen, Verkäufe oder Anmeldungen.</p>
+      </article>
+      <article class="svc reveal">
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z"/></svg>
+        <h3>Organischer Social-Media-Content</h3>
+        <p>Wir entwickeln Formate für eure Kanäle, schreiben Skripte und produzieren Reels und Posts. Auf Wunsch übernehmen wir auch die laufende Veröffentlichung.</p>
       </article>
       <article class="svc reveal">
         <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M15 4.5a3.5 3.5 0 0 1 0 7M17.5 15c2 .6 3.4 2.1 4 5"/></svg>
         <h3>Recruiting</h3>
-        <p>Wir zeigen euer Team und den Arbeitsalltag in kurzen Videos. Mit Recruiting-Kampagnen machen wir passende Leute auf eure offenen Stellen aufmerksam.</p>
+        <p>Wir zeigen euer Team und den Arbeitsalltag in kurzen Videos. Mit gezielten Kampagnen machen wir passende Leute auf eure offenen Stellen aufmerksam.</p>
       </article>
       <article class="svc reveal">
-        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>
-        <h3>Event- &amp; Videoproduktion</h3>
-        <p>Wir begleiten eure Events mit der Kamera und produzieren Highlight-Clips, Filme und Videomaterial für eure Kanäle.</p>
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 5h12l3 3-3 3H5zM19 13H7l-3 3 3 3h12z"/></svg>
+        <h3>Branding &amp; Signaletik</h3>
+        <p>Wir gestalten euren Auftritt und setzen ihn über verschiedene Medien um. Dazu gehören Signaletik und Beschriftungen ebenso wie Plakate und Flyer.</p>
+      </article>
+      <article class="svc reveal">
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>
+        <h3>Funnels &amp; Integrationen</h3>
+        <p>Wir bauen Anfrage- und Bewerbungsfunnels und verbinden sie mit euren Tools. Wo Standardlösungen aufhören, arbeiten wir mit APIs und Custom Code.</p>
       </article>
     </div>
   </div>
