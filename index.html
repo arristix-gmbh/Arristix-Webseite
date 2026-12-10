@@ -473,26 +473,24 @@
 
   /* ---------- Kontakt ---------- */
   section.client-stories { padding-bottom: clamp(24px, 3.5vw, 48px); }
-  section.contact { padding-block: clamp(16px, 2vw, 28px); }
+  section.contact { padding-block: 0 clamp(24px, 3.5vw, 48px); }
   .contact + section.team { padding-top: clamp(28px, 4vw, 54px); }
-  .contact-card {
+  .contact-layout {
     display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
     align-items: center; gap: clamp(26px, 5vw, 72px);
-    padding: clamp(24px, 5vw, 64px);
-    border: 1px solid #f1dce4; border-radius: clamp(20px, 3vw, 36px);
-    background: linear-gradient(115deg, #fff2f7, #fcf7f8);
+    padding-top: clamp(32px, 5vw, 60px);
+    border-top: 1px solid var(--line); text-align: left;
   }
-  .contact-card h2 { max-width: 18ch; font-size: clamp(28px, 4vw, 56px); }
-  .contact-card .btn { margin-top: 24px; }
+  .contact-layout .btn { margin-top: 24px; }
   .contact-team-photos { display: flex; padding-inline-start: 3px; margin-bottom: 14px; }
   .contact-team-photos img {
     display: block; width: clamp(40px, 5vw, 56px); aspect-ratio: 1; object-fit: cover; object-position: center 35%;
-    border: 3px solid #fcf7f8; border-radius: 50%; background: #f8d6e4;
+    border: 3px solid var(--bg); border-radius: 50%; background: #f8d6e4;
   }
   .contact-team-photos img + img { margin-inline-start: -9px; }
   .contact-team p { max-width: 32ch; color: var(--ink-2); line-height: 1.45; }
   @media (max-width: 680px) {
-    .contact-card { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
   }
   .btn {
     display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
@@ -769,7 +767,7 @@
 <!-- ============ KONTAKT ============ -->
 <section class="block contact" id="kontakt" aria-labelledby="contact-title">
   <div class="wrap">
-    <div class="contact-card">
+    <div class="contact-layout">
       <div>
         <h2 id="contact-title">Lust auf ein Projekt mit arristix?</h2>
         <a class="btn primary" href="arristix-anfrage.html">Termin vereinbaren <span aria-hidden="true">→</span></a>
