@@ -29,6 +29,8 @@ main {
   display: grid; grid-template-columns: 1.18fr 1fr; gap: clamp(32px, 6vw, 88px);
   align-items: start; padding-block: clamp(38px, 7vw, 96px);
 }
+body:has(.testimonials[hidden]) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+main:has(> .testimonials[hidden]) { flex: 1; grid-template-columns: minmax(0, 1fr); }
 h1, h2 { font-family: Poppins, system-ui, sans-serif; font-weight: 600; }
 h1 { font-size: clamp(32px, 4.1vw, 56px); letter-spacing: -.055em; line-height: 1.12; margin: 0 0 24px; }
 .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 9px 0 30px; }
@@ -139,12 +141,12 @@ blockquote { margin: 0 0 22px; font: 600 clamp(22px, 2.8vw, 36px)/1.24 Poppins, 
       <button class="restart" type="button">Erneut starten</button>
     </div>
   </section>
-  <aside class="testimonials" aria-labelledby="testimonials-title">
+  <aside class="testimonials" aria-labelledby="testimonials-title" hidden>
     <h2 id="testimonials-title">Kundenstimmen</h2>
     <div class="testimonial-window">
       <div id="testimonial" aria-live="off">
         <span class="quote-mark" aria-hidden="true">“</span>
-        <blockquote>«Das Team von arristix ist jung und dynamisch. Wir können genau sagen, was wir wollen, und sie setzen es so um.»</blockquote>
+        <blockquote>«arristix hat unser Branding von Grund auf mitgestaltet. In enger Zusammenarbeit haben wir die Signaletik und unseren Social-Media-Auftritt entwickelt.»</blockquote>
         <div class="person"><div><strong>Silas Bleisch</strong><small>Event- &amp; Vertriebsteam, ArboPark · sinngemäss</small></div></div>
       </div>
     </div>
@@ -241,7 +243,7 @@ complete.querySelector('button').addEventListener('click', () => {
 });
 
 const quotes = [
-  { text: 'Das Team von arristix ist jung und dynamisch. Wir können genau sagen, was wir wollen, und sie setzen es so um.', name: 'Silas Bleisch', details: 'Event- & Vertriebsteam, ArboPark · sinngemäss' },
+  { text: 'arristix hat unser Branding von Grund auf mitgestaltet. In enger Zusammenarbeit haben wir die Signaletik und unseren Social-Media-Auftritt entwickelt.', name: 'Silas Bleisch', details: 'Event- & Vertriebsteam, ArboPark · sinngemäss' },
   { text: 'Die Content-Produktion ist für uns viel einfacher geworden. Wir kommen endlich regelmässig zum Posten.', name: 'Nina Ergens', details: 'Hoher Kasten · Platzhalter' },
   { text: 'Die Videos kommen gut an. Die Leute haben Freude daran und sprechen uns im Laden darauf an.', name: 'Patrick Henner', details: 'PäddySport · sinngemäss' },
 ];
@@ -290,7 +292,7 @@ function scheduleRotation() {
   rotation?.cancel();
   rotation = undefined;
   switches[activeQuote].append(progressBar);
-  if (reducedMotion.matches) return;
+  if (testimonialPanel.hidden || reducedMotion.matches) return;
   rotation = progressBar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 5000);
   rotation.onfinish = () => {
     showQuote((activeQuote + 1) % quotes.length);
