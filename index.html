@@ -145,14 +145,15 @@
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
   /* ---------- 2. Was wir machen ---------- */
+  section.solution { padding-bottom: clamp(32px, 4vw, 58px); }
   .solution .lead { max-width: 65ch; }
-  .services-carousel { --service-accent: #8749bd; --gap: clamp(10px, 1.3vw, 18px); margin-top: clamp(24px, 3vw, 42px); }
+  .services-carousel { --gap: clamp(10px, 1.3vw, 18px); margin-top: clamp(24px, 3vw, 42px); }
   .services {
     display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center;
     align-items: stretch; overflow: hidden; touch-action: pan-y;
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
-  .services-window:focus-within { outline: 2px solid var(--service-accent); outline-offset: 3px; border-radius: var(--radius); }
+  .services-window:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--radius); }
   .services:focus-visible { outline: none; }
   .svc {
     --slot: 0; --size: .9;
@@ -162,38 +163,30 @@
     transform: translateX(calc(var(--slot) * (100% + var(--gap)))) scale(var(--size));
     transition: transform .45s cubic-bezier(.2,.75,.25,1), opacity .3s, border-color .25s;
   }
-  .svc[data-active] { --size: 1; z-index: 1; border-color: #e5d4f1; }
+  .svc[data-active] { --size: 1; z-index: 1; border-color: rgba(17,17,19,.2); }
   .svc[data-distant] { opacity: 0; pointer-events: none; }
   .svc[data-wrap] { transition: none; }
   .svc::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(105deg, transparent 24%, rgba(135,73,189,.1) 48%, transparent 70%);
+    background: linear-gradient(105deg, transparent 24%, rgba(17,17,19,.055) 48%, transparent 70%);
     transform: translateX(-155%);
   }
   @media (hover: hover) {
-    .svc:hover { border-color: #d4b6ea; }
+    .svc:hover { border-color: rgba(17,17,19,.32); }
     .svc:hover::after { animation: service-shine .65s ease-out; }
   }
   @keyframes service-shine { to { transform: translateX(155%); } }
-  .svc .ic { display: block; margin: 0 0 14px auto; width: 28px; height: 28px; color: var(--service-accent); }
+  .svc .ic { display: block; margin: 0 0 14px auto; width: 28px; height: 28px; color: var(--ink); }
   .svc h3 { font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.02em; line-height: 1.12; }
   .svc p { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
-  .services-controls { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: 12px; margin-top: 15px; }
-  .services-controls [data-service-direction="-1"] { grid-column: 2; }
-  .services-pause { justify-self: start; }
-  .services-controls button[hidden] { display: none; }
+  .services-controls { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
   .services-controls button {
     width: 44px; height: 44px; display: grid; place-items: center;
-    background: var(--white); color: var(--service-accent); border: 1px solid var(--line);
+    background: var(--white); color: var(--ink); border: 1px solid var(--line);
     border-radius: 50%; font: inherit; font-size: 21px; cursor: pointer;
   }
-  .services-controls button:hover { border-color: var(--service-accent); }
-  .services-controls button:focus-visible { outline: 2px solid var(--service-accent); outline-offset: 3px; }
-  .services-dots { display: flex; align-items: center; gap: 7px; }
-  .services-dots span { width: 6px; height: 6px; border-radius: 50%; background: #dfcee9; }
-  .services-dots [data-active] { width: 8px; height: 8px; background: var(--service-accent); }
-  .services-timer { height: 2px; width: 86px; margin: 8px auto 0; background: #ebdeef; overflow: hidden; border-radius: 999px; }
-  .services-timer span { display: block; height: 100%; background: var(--service-accent); transform: scaleX(0); transform-origin: left; }
+  .services-controls button:hover { border-color: var(--ink); }
+  .services-controls button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .services-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 900px) { .svc { width: 36%; } }
   @media (max-width: 600px) { .svc { width: 75%; min-height: 230px; padding: 20px; } }
@@ -647,11 +640,8 @@
       </div>
       <div class="services-controls" role="group" aria-label="Leistungen durchblättern">
         <button type="button" data-service-direction="-1" aria-label="Vorherige Leistung" aria-controls="services-track">←</button>
-        <div class="services-dots" aria-hidden="true"></div>
         <button type="button" data-service-direction="1" aria-label="Nächste Leistung" aria-controls="services-track">→</button>
-        <button type="button" class="services-pause" aria-label="Automatischen Wechsel pausieren" aria-controls="services-track">Ⅱ</button>
       </div>
-      <div class="services-timer" aria-hidden="true"><span></span></div>
       <p class="services-status" aria-live="polite"></p>
     </div>
   </div>
@@ -1242,16 +1232,8 @@ void main() {
     const carousel = track.closest('.services-carousel');
     const cards = [...track.children];
     const count = cards.length;
-    const dotsContainer = carousel.querySelector('.services-dots');
-    const dots = cards.map(() => dotsContainer.appendChild(document.createElement('span')));
-    const timerBar = carousel.querySelector('.services-timer span');
-    const pauseButton = carousel.querySelector('.services-pause');
     const status = carousel.querySelector('.services-status');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
-    let rotation;
-    let paused = false;
-    let visible = false;
 
     function positionCards() {
       cards.forEach((card, position) => {
@@ -1262,47 +1244,22 @@ void main() {
         card.toggleAttribute('data-active', slot === 0);
         card.toggleAttribute('data-distant', Math.abs(slot) > 2);
         card.setAttribute('aria-hidden', String(slot !== 0));
-        dots[position].toggleAttribute('data-active', slot === 0);
       });
     }
 
-    function syncRotation() {
-      pauseButton.hidden = reducedMotion.matches;
-      pauseButton.textContent = paused ? '▶' : 'Ⅱ';
-      pauseButton.setAttribute('aria-label', paused ? 'Automatischen Wechsel starten' : 'Automatischen Wechsel pausieren');
-      if (!rotation) return;
-      if (paused || !visible || document.hidden || carousel.matches(':hover, :focus-within')) rotation.pause();
-      else rotation.play();
-    }
-
-    function scheduleRotation() {
-      rotation?.cancel();
-      rotation = undefined;
-      if (!reducedMotion.matches) {
-        rotation = timerBar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 5000);
-        rotation.onfinish = () => move(1);
-      }
-      syncRotation();
-    }
-
-    function move(direction, manual = false) {
+    function move(direction) {
       index = (index + direction + count) % count;
       positionCards();
-      if (manual) status.textContent = cards[index].querySelector('h3').textContent + ' (' + (index + 1) + ' von ' + count + ')';
-      scheduleRotation();
+      status.textContent = cards[index].querySelector('h3').textContent + ' (' + (index + 1) + ' von ' + count + ')';
     }
 
     carousel.querySelectorAll('[data-service-direction]').forEach(button => {
-      button.addEventListener('click', () => move(Number(button.dataset.serviceDirection), true));
-    });
-    pauseButton.addEventListener('click', () => {
-      paused = !paused;
-      syncRotation();
+      button.addEventListener('click', () => move(Number(button.dataset.serviceDirection)));
     });
     track.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
-      move(event.key === 'ArrowLeft' ? -1 : 1, true);
+      move(event.key === 'ArrowLeft' ? -1 : 1);
     });
     let touchStart;
     track.addEventListener('touchstart', event => { touchStart = event.touches[0]; }, { passive: true });
@@ -1312,19 +1269,9 @@ void main() {
       const dx = touch.clientX - touchStart.clientX;
       const dy = touch.clientY - touchStart.clientY;
       touchStart = undefined;
-      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? -1 : 1, true);
+      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? -1 : 1);
     }, { passive: true });
-    reducedMotion.addEventListener('change', scheduleRotation);
-    document.addEventListener('visibilitychange', syncRotation);
-    ['pointerenter', 'pointerleave', 'focusin', 'focusout'].forEach(event => {
-      carousel.addEventListener(event, () => requestAnimationFrame(syncRotation));
-    });
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncRotation();
-    }, { threshold: .2 }).observe(track);
     positionCards();
-    scheduleRotation();
   })();
 
 
