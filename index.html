@@ -553,6 +553,9 @@
   @media (max-width: 800px) {
     .client-stories-head, .client-stories-cards { grid-template-columns: 1fr; }
   }
+  footer .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  footer .footer-links a:hover { color: #b31954; }
 </style>
 </head>
 <body>
@@ -796,11 +799,7 @@
 </section>
 </main>
 
-<footer>
-  <span>© arristix</span>
-  <span>arristix.com</span>
-  <a href="/impressum.html">Impressum</a>
-</footer>
+<footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav></footer>
 
 <script>
 /* Teamfotos (einheitlich 4:5, Gesicht zentriert, pinker Hintergrund) */

@@ -79,6 +79,9 @@ blockquote { margin: 0 0 22px; font: 600 clamp(22px, 2.8vw, 36px)/1.24 Poppins, 
 @media (max-width: 400px) { .header-inner, main { width: calc(100% - 32px); } .fields { grid-template-columns: 1fr; } }
 footer { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 24px 0; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
 footer a { color: inherit; text-underline-offset: 4px; }
+  footer .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  footer .footer-links a:hover { color: #b31954; }
 </style>
 </head>
 <body>
@@ -159,7 +162,7 @@ footer a { color: inherit; text-underline-offset: 4px; }
     </div>
   </aside>
 </main>
-<footer><span>© arristix</span><a href="/impressum.html">Impressum</a></footer>
+<footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav></footer>
 <script>
 const submissionEndpoint = ''; // Bereitgestellte Apps-Script-Web-App (/exec).
 const form = document.getElementById('inquiry');

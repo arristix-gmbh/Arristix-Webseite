@@ -21,6 +21,9 @@
   p { margin: 0 0 10px; }
   address { font-style: normal; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding-block: 24px; }
+  footer .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  footer .footer-links a:hover { color: #b31954; }
 </style>
 </head>
 <body>
@@ -31,7 +34,7 @@
     <h2 id="angaben">Angaben gemäss § 5 TMG</h2>
     <address>
       <p>Arristix GmbH</p>
-      <p>Weiberstrasse 6</p>
+      <p>Weiherstrasse 6</p>
       <p>9320 Arbon</p>
       <p>E-Mail: <a href="mailto:mail@arristix.com">mail@arristix.com</a></p>
     </address>
@@ -81,6 +84,6 @@
     <p>Dieses Impressum gilt ab dem <time datetime="2026-12-11">11.12.2026</time>.</p>
   </section>
 </main>
-<footer><span>© arristix</span><a href="/">Zur Startseite</a><a href="/impressum.html" aria-current="page">Impressum</a></footer>
+<footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html" aria-current="page">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav></footer>
 </body>
 </html>
