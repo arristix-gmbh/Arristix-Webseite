@@ -84,7 +84,7 @@ footer a { color: inherit; text-underline-offset: 4px; }
   footer .footer-links a:hover { color: #b31954; }
 </style>
 <link rel="stylesheet" href="/consent.css?v=2">
-<script defer src="/consent.js?v=1"></script>
+<script defer src="/consent.js?v=2"></script>
 </head>
 <body>
 <header><div class="header-inner"><a class="brand" href="index.html" aria-label="arristix Startseite">arristix<span>.</span></a></div></header>
@@ -123,28 +123,31 @@ footer a { color: inherit; text-underline-offset: 4px; }
         <label class="option">Wir posten regelmässig und wollen mehr daraus machen <input type="radio" name="stage" value="regularly"></label>
         <label class="option">Wir haben ein eigenes Marketingteam und suchen punktuell Unterstützung <input type="radio" name="stage" value="inhouse"></label>
         <label class="field">Website oder Social-Media-Profil (optional)
-          <input name="profile" type="text" autocomplete="url" placeholder="z. B. arristix.ch oder @arristix">
+          <input name="profile" maxlength="300" type="text" autocomplete="url" placeholder="z. B. arristix.ch oder @arristix">
         </label>
       </fieldset>
       <fieldset hidden disabled>
         <legend tabindex="-1">Wie erreichen wir dich?</legend>
         <div class="fields">
-          <label class="field">Name <input name="name" autocomplete="name" required></label>
-          <label class="field">Unternehmen <input name="company" autocomplete="organization" required></label>
-          <label class="field">E-Mail <input name="email" type="email" autocomplete="email" required></label>
-          <label class="field">Telefon (optional) <input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="field">Name <input name="name" maxlength="120" autocomplete="name" required></label>
+          <label class="field">Unternehmen <input name="company" maxlength="200" autocomplete="organization" required></label>
+          <label class="field">E-Mail <input name="email" maxlength="254" type="email" autocomplete="email" required></label>
+          <label class="field">Telefon (optional) <input name="phone" maxlength="80" type="tel" autocomplete="tel"></label>
         </div>
-        <label class="field">Kommentar (optional) <textarea name="message" rows="2"></textarea></label>
-        <p class="hint" id="preview-hint">Vorschau: Deine Angaben werden nicht übermittelt.</p>
+        <label class="field">Kommentar (optional) <textarea name="message" maxlength="4000" rows="2"></textarea></label>
+        <p class="hint">Wir verwenden deine Angaben, um deine Anfrage zu beantworten. <a href="/datenschutz.html#anfragen">Datenschutz</a></p>
       </fieldset>
+      <label hidden aria-hidden="true">Fax <input name="fax" tabindex="-1" autocomplete="off"></label>
+      <p class="error" id="submission-error" role="alert" hidden></p>
+      <p id="submission-status" role="status" class="hint"></p>
       <div class="actions">
         <button type="button" class="back" id="back" hidden>← Zurück</button>
         <button type="submit" class="next" id="next">Weiter →</button>
       </div>
     </form>
     <div id="complete" hidden>
-      <h2 class="question" tabindex="-1">Du hast alle vier Schritte abgeschlossen.</h2>
-      <p>In der Vorschau wurde keine Anfrage verschickt.</p>
+      <h2 class="question" tabindex="-1">Danke! Deine Anfrage ist angekommen.</h2>
+      <p>Wir melden uns bei dir.</p>
       <button class="restart" type="button">Erneut starten</button>
     </div>
   </section>
@@ -166,10 +169,57 @@ footer a { color: inherit; text-underline-offset: 4px; }
 </main>
 <footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><button type="button" data-cookie-settings>Cookie-Einstellungen</button></nav></footer>
 <script>
-const submissionEndpoint = ''; // Bereitgestellte Apps-Script-Web-App (/exec).
+// Website helper: wire to the final form step once the Apps Script /exec URL exists.
+// Resolves only after the Apps Script confirms a stored row. A timeout is NOT success.
+function submitEnquiryToSheets(endpoint, fields, requestId) {
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) {
+    return Promise.reject(new Error('Der Formularversand ist noch nicht eingerichtet.'));
+  }
+  return new Promise((resolve, reject) => {
+    const nonce = crypto.randomUUID();
+    const frame = document.createElement('iframe');
+    frame.name = 'arristix-submit-' + nonce;
+    frame.hidden = true;
+    frame.title = 'Anfrage übermitteln';
+    const post = document.createElement('form');
+    post.method = 'post'; post.action = endpoint; post.target = frame.name; post.hidden = true;
+    const data = new FormData();
+    for (const [key, value] of fields) {
+      if (['name','company','email','phone','goal','support','stage','profile','message','fax'].includes(key)) data.append(key, value);
+    }
+    data.set('requestId', requestId);
+    data.set('responseNonce', nonce);
+    data.set('clientOrigin', location.origin);
+    for (const [key, value] of data) {
+      const input = document.createElement('input');
+      input.type = 'hidden'; input.name = key; input.value = value;
+      post.append(input);
+    }
+    function cleanup() { clearTimeout(timer); window.removeEventListener('message', receive); post.remove(); frame.remove(); }
+    function receive(event) {
+      let origin;
+      try { origin = new URL(event.origin); } catch (_) { return; }
+      const google = origin.protocol === 'https:' && (origin.hostname === 'script.google.com' || /^[a-z0-9-]+-script\.googleusercontent\.com$/.test(origin.hostname) || origin.hostname === 'script.googleusercontent.com');
+      const result = event.data;
+      if (!google || !result || result.type !== 'arristix-enquiry-result' || result.requestId !== requestId || result.responseNonce !== nonce) return;
+      if (typeof result.ok !== 'boolean') return;
+      cleanup();
+      if (result.ok) resolve();
+      else reject(new Error('Deine Anfrage konnte nicht bestätigt werden. Bitte versuche es erneut.'));
+    }
+    const timer = setTimeout(() => { cleanup(); reject(new Error('Die Bestätigung dauert zu lange. Bitte versuche es erneut; dieselbe Anfrage wird nicht doppelt gespeichert.')); }, 45000);
+    window.addEventListener('message', receive);
+    document.body.append(frame, post);
+    post.submit();
+  });
+}
+
+const submissionEndpoint = 'https://script.google.com/macros/s/AKfycbyJMMdgmkiU7LkWTox5XGGFR2-xFXXNxcvJvCvvAA2tRBWIx5KDyz57ZpawjOvyQikO/exec'; // Bereitgestellte Apps-Script-Web-App (/exec).
 const form = document.getElementById('inquiry');
 let requestId;
-document.getElementById('preview-hint').hidden = Boolean(submissionEndpoint);
+let submitting = false;
+const submissionError = document.getElementById('submission-error');
+const submissionStatus = document.getElementById('submission-status');
 const steps = [...form.querySelectorAll('fieldset')];
 const progress = [...form.querySelectorAll('.progress span')];
 const counter = document.getElementById('counter');
@@ -189,7 +239,7 @@ function showStep(index) {
   });
   counter.textContent = 'Schritt ' + (index + 1) + ' von ' + steps.length;
   back.hidden = index === 0;
-  next.textContent = index === steps.length - 1 ? (submissionEndpoint ? 'Anfrage senden' : 'Vorschau abschliessen') : 'Weiter →';
+  next.textContent = index === steps.length - 1 ? 'Anfrage senden' : 'Weiter →';
   steps[index].querySelector('legend').focus();
 }
 
@@ -205,8 +255,9 @@ supportOptions.forEach(option => {
   });
 });
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (submitting) return;
   if (current === 1 && !supportOptions.some(option => option.checked)) {
     supportError.hidden = false;
     supportOptions[0].focus();
@@ -216,35 +267,37 @@ form.addEventListener('submit', event => {
     showStep(current + 1);
     return;
   }
-  if (submissionEndpoint) {
+  submitting = true;
+  submissionError.hidden = true;
+  submissionStatus.textContent = 'Deine Anfrage wird gesendet …';
+  back.disabled = next.disabled = true;
+  next.textContent = 'Wird gesendet …';
+  try {
     requestId ??= crypto.randomUUID();
     for (const step of steps) step.disabled = false;
     const data = new FormData(form);
+    for (const step of steps) step.disabled = true;
+    await submitEnquiryToSheets(submissionEndpoint, data, requestId);
+    window.arristixAnalytics?.event('generate_lead');
+    form.hidden = true;
+    complete.hidden = false;
+    complete.querySelector('h2').focus();
+  } catch (error) {
+    submissionError.textContent = error.message || 'Das Senden hat nicht geklappt. Bitte versuche es erneut oder schreibe an mail@arristix.com.';
+    submissionError.hidden = false;
+  } finally {
+    submitting = false;
+    back.disabled = next.disabled = false;
     for (const step of steps) step.disabled = step.hidden;
-    data.set('requestId', requestId);
-
-    const submission = document.createElement('form');
-    submission.hidden = true;
-    submission.method = 'post';
-    submission.action = submissionEndpoint;
-    for (const [name, value] of data) {
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = name;
-      input.value = value;
-      submission.append(input);
-    }
-    document.body.append(submission);
-    submission.submit();
-    return;
+    next.textContent = 'Anfrage senden';
+    submissionStatus.textContent = '';
   }
-  form.hidden = true;
-  complete.hidden = false;
-  complete.querySelector('h2').focus();
 });
 
 complete.querySelector('button').addEventListener('click', () => {
   form.reset();
+  requestId = undefined;
+  submissionError.hidden = true;
   supportError.hidden = true;
   complete.hidden = true;
   form.hidden = false;
@@ -336,3 +389,4 @@ scheduleRotation();
 </section>
 </body>
 </html>
+

@@ -118,7 +118,7 @@
     if (name === 'inquiry_step') {
       if (!Number.isInteger(params.step) || params.step < 1 || params.step > 4) return;
       safe.step = params.step;
-    } else if (!['inquiry_start', 'inquiry_click', 'email_click'].includes(name)) return;
+    } else if (!['inquiry_start', 'inquiry_click', 'email_click', 'generate_lead'].includes(name)) return;
     // Only fixed event names and a numeric step are allowed; never form values.
     window.gtag('event', name, safe);
   }
@@ -135,8 +135,9 @@
   form?.addEventListener('change', () => {
     if (!formStarted && choice?.analytics) { formStarted = true; event('inquiry_start'); }
   });
-  // There is deliberately no generate_lead: the current form is a preview.
+  // The form sends generate_lead only after the backend confirms storage.
   if (choice?.analytics) start();
   else clearAnalyticsCookies();
   if (!choice) show();
 })();
+
