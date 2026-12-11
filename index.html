@@ -458,6 +458,7 @@
   .steps .d { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
   .ref-video { position: relative; aspect-ratio: 9 / 16; max-width: 340px; border-radius: 20px; overflow: hidden; background: #000; }
   .ref-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ref-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .ref-video .ph {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px;
     color: var(--cream); font-size: 14px;
@@ -465,6 +466,9 @@
   }
   .ref-video .play { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.35); }
   .ref-cap { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+  .ref-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 14px; }
+  .ref-links a { text-decoration: underline; text-underline-offset: 4px; }
+  .ref-links a:hover { color: var(--pink); }
   .source { margin-top: clamp(40px, 5vw, 64px); padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; color: var(--ink-2); max-width: 90ch; }
   @media (max-width: 1000px) {
     .case-top, .collab-grid { grid-template-columns: 1fr; }
@@ -722,6 +726,10 @@
             <h3 class="case-sub" style="margin-top:0">Referenzvideo</h3>
             <div class="ref-video" id="refVideo"></div>
             <p class="ref-cap" id="refCap"></p>
+            <p class="ref-links">
+              <a href="https://www.instagram.com/reel/DfNHG0QNGdW/" target="_blank" rel="noopener noreferrer">Original auf Instagram ↗</a>
+              <a href="https://vimeo.com/1254524831" target="_blank" rel="noopener noreferrer">Auf Vimeo ansehen ↗</a>
+            </p>
           </div>
         </div>
         <div class="case-footer">
@@ -967,7 +975,7 @@ const CASE = {
     { title: 'Ein Gesicht für die Marke', text: 'Im weiteren Verlauf fanden wir ein authentisches Brandface, das den Hohen Kasten, seine Werte und die Region glaubwürdig repräsentiert.' },
     { title: 'Content mit rotem Faden', text: 'Wir entwickelten Videos mit starken Einstiegen, relevanten Geschichten und einem klaren roten Faden. Ziel war es, nicht nur zu zeigen, wo man ist, sondern warum man hinwill. Die Formate wurden anhand von Rückmeldungen und Erkenntnissen laufend weiterentwickelt.' }
   ],
-  video: { src: '', poster: '', caption: 'Akzentvideo Hoher Kasten' },   // src = Pfad/URL zur MP4
+  video: { vimeo: '1254524831', src: '', poster: '', caption: 'Akzentvideo Hoher Kasten' },
   source: 'Datengrundlage: Meta Business Suite, Instagram und Facebook, 01.02.–16.11.2026. Die Kennzahlen beziehen sich auf die betreuten Kanäle im Auswertungszeitraum und sind nicht ausschliesslich einzelnen Arristix-Produktionen zurechenbar. Aufrufe sind keine eindeutigen Personen; Reichweiten der Plattformen können sich überschneiden.'
 };
 </script>
@@ -1588,7 +1596,15 @@ void main() {
   });
   const rv = document.getElementById('refVideo');
   document.getElementById('refCap').textContent = C.video.caption;
-  if (C.video.src) {
+  if (C.video.vimeo) {
+    const frame = document.createElement('iframe');
+    frame.src = vimeoUrl(C.video, 'autoplay=0&loop=0');
+    frame.title = C.video.caption;
+    frame.loading = 'lazy';
+    frame.allow = 'fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    rv.appendChild(frame);
+  } else if (C.video.src) {
     const v = document.createElement('video');
     Object.assign(v, { src: C.video.src, controls: true, playsInline: true, preload: 'metadata' });
     if (C.video.poster) v.poster = C.video.poster;
