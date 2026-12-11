@@ -31,6 +31,8 @@
   .footer-links { display: flex; gap: 12px 24px; flex-wrap: wrap; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding-block: 24px; }
 </style>
+<link rel="stylesheet" href="/consent.css?v=1">
+<script defer src="/consent.js?v=1"></script>
 </head>
 <body>
 <header><div class="header-inner"><a class="brand" href="/" aria-label="arristix Startseite">arristix.</a><a href="/">Zur Startseite</a></div></header>
@@ -84,15 +86,25 @@
   </section>
   <section id="cookies">
     <h2>5. Cookies und Webanalyse</h2>
-    <p>Google Analytics und Meta Pixel sind derzeit nicht in die Website eingebunden. Wir setzen im Website-Code keine eigenen Analyse- oder Werbe-Cookies ein. Davon zu unterscheiden sind technische Daten, die bei Hosting und eingebetteten Diensten verarbeitet werden.</p>
+    <h3>Ihre Auswahl</h3>
+    <p>Über unsere Cookie-Auswahl können Sie die statistische Messung erlauben oder ablehnen. Ohne Ihre Zustimmung laden wir den Google-Tag nicht. Die Auswahl wird ausschliesslich in Ihrem Browser unter <code>arristix-consent-v1</code> für höchstens 180 Tage berücksichtigt. Sie können sie jederzeit über <button type="button" data-cookie-settings>Cookie-Einstellungen</button> ändern. Ein Widerruf gilt für die Zukunft; dabei wird die Seite neu geladen und die weitere Messung beendet. Von unserer Website erreichbare Analytics-Cookies werden entfernt. Bereits erhobene Daten werden dadurch nicht automatisch gelöscht.</p>
+    <h3>Google Analytics</h3>
+    <p>Nach Ihrer Zustimmung nutzen wir Google Analytics 4, eingebunden über den Google-Tag, zur statistischen Auswertung von Besuchen, Besucherquellen und der Nutzung unserer Anfrage-Seite. Anbieter sind Google Ireland Limited, Irland, und beteiligte Google-Unternehmen, insbesondere Google LLC, USA.</p>
+    <p>Bearbeitet werden unter anderem aufgerufene Seiten, Zugriffszeitpunkte, Herkunfts- und Kampagnenangaben, Browser- und Geräteinformationen, ungefähre Standortdaten sowie pseudonyme Nutzer- und Sitzungskennungen. Wir messen ausserdem Klicks auf Anfrage- und E-Mail-Links sowie Beginn und Schritte des Anfrageformulars. Unsere dafür eingebauten Ereignisse übertragen keine Namen, E-Mail-Adressen, Telefonnummern oder Nachrichteninhalte. Der Abschluss des Vorschauformulars wird nicht als erfolgreich versandte Anfrage gezählt.</p>
+    <p>Google erhält beim Verbindungsaufbau technisch Ihre IP-Adresse. Nach den <a href="https://support.google.com/analytics/answer/12017362?hl=de">Datenschutzinformationen zu Analytics</a> werden IP-Adressen von Nutzern in der Schweiz, der EU und dem Vereinigten Königreich zur Ableitung ungefährer Standortdaten verwendet und anschliessend gelöscht, ohne in Analytics gespeichert zu werden. Die Website übermittelt keine Zustimmung zu Werbespeicherung, Werbepersonalisierung oder der Verwendung von Nutzerdaten für Werbung; Google-Signale werden im Website-Code deaktiviert.</p>
+    <p>Die Analyse erfolgt auf Grundlage Ihrer freiwilligen Einwilligung; soweit die DSGVO anwendbar ist, ist Art. 6 Abs. 1 lit. a DSGVO die Rechtsgrundlage. Sie können die Website auch ohne Statistik-Zustimmung verwenden.</p>
+    <p>Analytics verwendet insbesondere <code>_ga</code> und <code>_ga_&lt;Kennung&gt;</code> zur Wiedererkennung von Nutzern und Sitzungen. Google nennt eine Standardlaufzeit von bis zu zwei Jahren; Browser können diese begrenzen. Die Laufzeit kann durch weitere Besuche erneuert werden. Die Aufbewahrung von Messdaten bei Google ist davon getrennt und richtet sich nach den Einstellungen der Analytics-Property. Weitere Informationen: <a href="https://support.google.com/analytics/answer/11397207?hl=de">Analytics-Cookies</a>, <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a> und <a href="https://support.google.com/analytics/answer/7667196?hl=de">Datenaufbewahrung in Analytics</a>.</p>
+    <h3>Technische Cookies und externe Inhalte</h3>
+    <p>Meta Pixel ist nicht eingebunden. Die Statistik-Auswahl steuert Google Analytics; die oben beschriebenen Verbindungen zu Hosting, Schriftarten und Vimeo sind davon unabhängig.</p>
     <p>Beim Vimeo-Player können trotz „Do Not Track“ Sicherheitscookies verwendet werden. Vimeo nennt hierfür insbesondere <code>player_clearance</code> (bis zu 7 Tage), <code>_cf_bm</code> (30 Minuten), <code>_cfuvid</code> (Sitzung) und <code>cf_clearance</code> (bis zu 1 Jahr). Welche dieser Cookies tatsächlich gesetzt werden, hängt von den Sicherheitsfunktionen des Anbieters ab.</p>
-    <p>Sie können Cookies in Ihrem Browser löschen oder blockieren. Dadurch können Funktionen wie die Videowiedergabe eingeschränkt werden. Vor der Einführung zusätzlicher Analyse- oder Werbedienste aktualisieren wir diese Erklärung und richten die erforderlichen Auswahlmöglichkeiten ein.</p>
+    <p>Sie können Cookies und lokal gespeicherte Einstellungen in Ihrem Browser löschen oder blockieren. Dadurch können Funktionen wie die Videowiedergabe eingeschränkt werden. Wird die gespeicherte Auswahl gelöscht, fragen wir erneut nach Ihrer Statistik-Zustimmung.</p>
   </section>
   <section id="empfaenger">
     <h2>6. Empfänger und Bearbeitung im Ausland</h2>
     <p>Personendaten können an die oben genannten technischen Dienstleister übermittelt werden, soweit dies für Hosting, Darstellung von Inhalten und Kommunikation erforderlich ist. Hinzu kommen Empfänger, gegenüber denen eine gesetzliche Offenlegungspflicht besteht oder deren Beizug zur Geltendmachung oder Abwehr von Rechtsansprüchen erforderlich ist.</p>
-    <p>Hostpoint hat seinen Sitz in der Schweiz, jsDelivr im Vereinigten Königreich, Cloudflare und Vimeo in den USA. Die internationalen Infrastrukturen dieser Anbieter können weitere Bearbeitungsorte einschliessen. Hinweise zu den von den Anbietern eingesetzten Empfängern und Schutzmassnahmen finden Sie in den jeweils verlinkten Datenschutzinformationen.</p>
+    <p>Hostpoint hat seinen Sitz in der Schweiz, jsDelivr im Vereinigten Königreich, Cloudflare und Vimeo in den USA. Bei Google Analytics können Daten an Google Ireland Limited in Irland, Google LLC in den USA und weitere beteiligte Google-Unternehmen übermittelt werden. Die internationalen Infrastrukturen dieser Anbieter können weitere Bearbeitungsorte einschliessen. Hinweise zu den von den Anbietern eingesetzten Empfängern und Schutzmassnahmen finden Sie in den jeweils verlinkten Datenschutzinformationen.</p>
     <p>Cloudflare und Vimeo erklären, für Übermittlungen aus der Schweiz in die USA am Swiss-U.S. Data Privacy Framework teilzunehmen. Sie nennen ausserdem Standardvertragsklauseln als Schutzinstrument für entsprechende internationale Übermittlungen. Informationen zu den für Ihre Daten konkret einschlägigen Empfängern, Staaten und Garantien können Sie über unseren Datenschutzkontakt anfordern.</p>
+  <p>Google nennt für internationale Übermittlungen unter anderem seine Teilnahme am Swiss-U.S. Data Privacy Framework sowie Standardvertragsklauseln. Details finden Sie in den <a href="https://policies.google.com/privacy/frameworks?hl=de">Informationen von Google zu Datenübermittlungen</a>.</p>
   </section>
   <section id="dauer">
     <h2>7. Speicherdauer und Sicherheit</h2>
@@ -120,6 +132,18 @@
     <p>Diese Datenschutzerklärung gilt ab dem 11.12.2026. Wir passen sie an, wenn sich die eingesetzten Dienste, die Bearbeitung von Personendaten oder die rechtlichen Anforderungen ändern. Es gilt die auf dieser Website veröffentlichte Fassung.</p>
   </section>
 </main>
-<footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html" aria-current="page">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav></footer>
+<footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html" aria-current="page">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><button type="button" data-cookie-settings>Cookie-Einstellungen</button></nav></footer>
+
+<section id="cookie-panel" aria-labelledby="cookie-title" hidden>
+  <h2 id="cookie-title" tabindex="-1">Cookies &amp; Statistik</h2>
+  <p>Mit deiner Zustimmung nutzen wir Google Analytics, um Besuche, Besucherquellen und die Nutzung unserer Anfrage-Seite auszuwerten. Dabei werden Cookies gesetzt und Daten an Google übermittelt, auch in die USA.</p>
+  <p>Die Auswahl betrifft die Statistik. Hosting und eingebettete Vimeo-Videos sind separat in unserer <a href="/datenschutz.html#cookies">Datenschutzerklärung</a> beschrieben. Du kannst deine Auswahl jederzeit über „Cookie-Einstellungen“ ändern.</p>
+  <p id="cookie-status"></p>
+  <div class="cookie-actions">
+    <button id="cookie-reject" type="button">Statistik ablehnen</button>
+    <button id="cookie-accept" type="button">Statistik erlauben</button>
+    <button id="cookie-close" type="button" hidden>Schliessen</button>
+  </div>
+</section>
 </body>
 </html>

@@ -25,6 +25,8 @@
   footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   footer .footer-links a:hover { color: #b31954; }
 </style>
+<link rel="stylesheet" href="/consent.css?v=1">
+<script defer src="/consent.js?v=1"></script>
 </head>
 <body>
 <header><div class="header-inner"><a class="brand" href="/" aria-label="arristix Startseite">arristix.</a><a href="/">Zur Startseite</a></div></header>
@@ -84,6 +86,18 @@
     <p>Dieses Impressum gilt ab dem <time datetime="2026-12-11">11.12.2026</time>.</p>
   </section>
 </main>
-<footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html" aria-current="page">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav></footer>
+<footer><span>© arristix</span><nav class="footer-links" aria-label="Rechtliches und Social Media"><a href="/impressum.html" aria-current="page">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/arristix/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><button type="button" data-cookie-settings>Cookie-Einstellungen</button></nav></footer>
+
+<section id="cookie-panel" aria-labelledby="cookie-title" hidden>
+  <h2 id="cookie-title" tabindex="-1">Cookies &amp; Statistik</h2>
+  <p>Mit deiner Zustimmung nutzen wir Google Analytics, um Besuche, Besucherquellen und die Nutzung unserer Anfrage-Seite auszuwerten. Dabei werden Cookies gesetzt und Daten an Google übermittelt, auch in die USA.</p>
+  <p>Die Auswahl betrifft die Statistik. Hosting und eingebettete Vimeo-Videos sind separat in unserer <a href="/datenschutz.html#cookies">Datenschutzerklärung</a> beschrieben. Du kannst deine Auswahl jederzeit über „Cookie-Einstellungen“ ändern.</p>
+  <p id="cookie-status"></p>
+  <div class="cookie-actions">
+    <button id="cookie-reject" type="button">Statistik ablehnen</button>
+    <button id="cookie-accept" type="button">Statistik erlauben</button>
+    <button id="cookie-close" type="button" hidden>Schliessen</button>
+  </div>
+</section>
 </body>
 </html>

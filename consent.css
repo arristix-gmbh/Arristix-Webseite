@@ -1,0 +1,13 @@
+#cookie-panel { position:fixed; z-index:10000; left:24px; right:24px; bottom:24px; max-width:620px; padding:24px; border:1px solid #ded9db; border-radius:20px; background:#fffdfa; color:#111113; box-shadow:0 12px 60px #17101926; font:400 15px/1.6 system-ui,-apple-system,sans-serif; text-align:left; max-height:calc(100dvh - 48px); overflow:auto; }
+#cookie-panel[hidden], #cookie-panel [hidden] { display:none !important; }
+#cookie-panel h2 { margin:0 0 10px; font:700 22px/1.25 system-ui,-apple-system,sans-serif; letter-spacing:-.4px; }
+#cookie-panel p { margin:0 0 12px; font:inherit; color:inherit; }
+#cookie-panel a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+#cookie-panel .cookie-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+#cookie-panel .cookie-actions button { flex:1 1 200px; border:1px solid #111113; background:#111113; color:#fff; border-radius:999px; padding:12px 18px; cursor:pointer; font:600 14px/1.4 system-ui,-apple-system,sans-serif; min-height:44px; }
+#cookie-panel .cookie-actions button:hover { background:#353035; }
+#cookie-panel #cookie-close { background:transparent; color:#111113; }
+#cookie-panel #cookie-status { font-size:13px; color:#595159; }
+[data-cookie-settings] { border:0; border-radius:0; padding:0; background:none; color:inherit; font:inherit; cursor:pointer; text-align:inherit; text-decoration:underline; text-underline-offset:3px; }
+#cookie-panel button:focus-visible, #cookie-panel a:focus-visible, [data-cookie-settings]:focus-visible { outline:3px solid #d71569; outline-offset:4px; }
+@media(max-width:600px) { #cookie-panel { left:12px; right:12px; bottom:12px; padding:20px; border-radius:16px; max-height:calc(100dvh - 24px); } }
