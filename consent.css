@@ -1,6 +1,6 @@
 #cookie-panel { box-sizing:border-box; position:fixed; z-index:10000; left:50%; top:50%; transform:translate(-50%,-50%); width:calc(100% - 48px); max-width:540px; margin:0; padding:30px; border:1px solid #ded9db; border-radius:24px; background:#fffdfa; color:#111113; box-shadow:0 16px 70px #1710192b; font:400 15px/1.6 system-ui,-apple-system,sans-serif; text-align:center; max-height:calc(100dvh - 48px); overflow:auto; }
 #cookie-panel[hidden], #cookie-panel [hidden] { display:none !important; }
-#cookie-panel h2 { margin:0 0 12px; font:700 24px/1.25 system-ui,-apple-system,sans-serif; letter-spacing:-.4px; }
+#cookie-panel h2 { width:auto; max-width:none; margin:0 0 12px; font:700 24px/1.25 system-ui,-apple-system,sans-serif; letter-spacing:-.4px; }
 #cookie-panel p { margin:0 0 12px; font:inherit; color:inherit; }
 #cookie-panel a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 #cookie-panel .cookie-details { font-size:13px; }
