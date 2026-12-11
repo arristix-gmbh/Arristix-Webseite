@@ -537,12 +537,11 @@
   @media (max-width: 980px) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 680px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .member .ph { border-radius: 14px; } .member .rl { font-size: 13.5px; } }
 
-  .client-stories-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 70px); align-items: center; }
+  .client-stories-head { max-width: 680px; }
   .client-stories .eyebrow { color: #a81a51; }
   .client-stories-intro { container-type: inline-size; }
   .client-stories h2 { max-width: none; font-size: clamp(24px, 9.3cqw, 68px); white-space: nowrap; }
   .client-stories .lead { max-width: none; color: var(--ink-2); font-size: min(21px, 4cqw); white-space: nowrap; }
-  .client-stories-photo { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: var(--radius); object-fit: cover; object-position: center 68%; }
   .client-stories-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin-top: clamp(28px, 4vw, 52px); }
   .client-story { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: clamp(18px, 2.6vw, 30px); border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
   .client-story blockquote { font-size: clamp(17px, 1.6vw, 22px); line-height: 1.4; }
@@ -551,7 +550,7 @@
   .client-story figcaption strong, .client-story figcaption small { display: block; }
   .client-story figcaption small { color: var(--ink-2); }
   @media (max-width: 800px) {
-    .client-stories-head, .client-stories-cards { grid-template-columns: 1fr; }
+    .client-stories-cards { grid-template-columns: 1fr; }
   }
   footer .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
   footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
@@ -755,7 +754,6 @@
         <h2 id="client-stories-title">Das sagen Kunden<br>über arristix.</h2>
         <p class="lead">Wie Unternehmen die Zusammenarbeit mit uns erleben.</p>
       </div>
-      <img class="client-stories-photo" src="kundenstimmen-3704.jpg" alt="Drei Personen an einem Stehtisch vor einem Lokal" width="1200" height="1600" loading="lazy">
     </div>
     <div class="client-stories-cards">
       <figure class="client-story">
