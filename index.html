@@ -1836,9 +1836,15 @@ void main() {
     window.scrollTo(0, target ? target.getBoundingClientRect().top + scrollY - navH : 0);
     html.style.scrollBehavior = sb;
   }
+  window.addEventListener('pageshow', () => { wipe.className = 'wipe'; busy = false; });
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    const id = a.getAttribute('href').slice(1);
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]'); if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
+    const href = a.getAttribute('href');
+    const inquiry = a.matches('.nav-cta') && new URL(a.href, location.href).pathname === '/arristix-anfrage.html';
+    if (!inquiry && !href.startsWith('#')) return;
+    if (inquiry && reduced) return;
+    const id = inquiry ? '' : href.slice(1);
     const target = id ? document.getElementById(id) : null;
     if (id && !target) return;
     e.preventDefault();
@@ -1848,6 +1854,13 @@ void main() {
     busy = true;
     wipe.className = 'wipe on'; void wipe.offsetWidth; wipe.classList.add('cover');
     setTimeout(() => {
+      if (inquiry) {
+        setTimeout(() => {
+          try { sessionStorage.setItem('arristix-inquiry-wipe', String(Date.now())); } catch (_) {}
+          location.assign(a.href);
+        }, 180);
+        return;
+      }
       try { jump(target, openCase); } catch (_) {}
       try { history.replaceState(null, '', id ? '#' + id : location.pathname); } catch (_) {} // in Vorschau-Fenstern (iframe) nicht erlaubt – egal
       setTimeout(() => {

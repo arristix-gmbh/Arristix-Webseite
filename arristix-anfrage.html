@@ -82,11 +82,54 @@ footer a { color: inherit; text-underline-offset: 4px; }
   footer .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
   footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   footer .footer-links a:hover { color: #b31954; }
+  /* Wisch-Übergang für Navigation */
+  .wipe { position: fixed; inset: 0; z-index: 9999; pointer-events: none; visibility: hidden; }
+  .wipe.on { visibility: visible; pointer-events: all; }
+  .wipe span { position: absolute; inset: 0; transform: translateX(-101%); will-change: transform; }
+  .wipe .w1 { background: var(--pink); }
+  .wipe .w2 { background: #111; display: flex; align-items: center; justify-content: center; }
+  .wipe .w2 b { font-family: 'Poppins', system-ui, sans-serif; font-weight: 800; font-style: italic; color: #fff; font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.03em; opacity: 0; transition: opacity .25s; }
+  .wipe .w2 b i { color: var(--pink); font-style: italic; }
+  .wipe.cover .w1 { transform: none; transition: transform .5s cubic-bezier(.77,0,.18,1); }
+  .wipe.cover .w2 { transform: none; transition: transform .5s cubic-bezier(.77,0,.18,1) .08s; }
+  .wipe.cover .w2 b { opacity: 1; transition-delay: .35s; }
+  .wipe.out .w1, .wipe.out .w2 { transform: translateX(101%); }
+  .wipe.out .w2 { transition: transform .55s cubic-bezier(.77,0,.18,1); }
+  .wipe.out .w1 { transition: transform .55s cubic-bezier(.77,0,.18,1) .08s; }
+  .wipe.out .w2 b { opacity: 0; transition-delay: 0s; }
+
 </style>
 <link rel="stylesheet" href="/consent.css?v=2">
 <script defer src="/consent.js?v=2"></script>
 </head>
 <body>
+<script>
+/* Complete the header's wipe after arriving from the homepage. */
+(function () {
+  let entered = 0;
+  try {
+    entered = Number(sessionStorage.getItem('arristix-inquiry-wipe'));
+    sessionStorage.removeItem('arristix-inquiry-wipe');
+  } catch (_) {}
+  const elapsed = Date.now() - entered;
+  if (!entered || elapsed < 0 || elapsed > 10000 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wipe = document.createElement('div');
+  wipe.className = 'wipe on cover';
+  wipe.setAttribute('aria-hidden', 'true');
+  wipe.innerHTML = '<span class="w1"></span><span class="w2"><b>arristix<i>.</i></b></span>';
+  document.body.appendChild(wipe);
+  const cleanup = () => wipe.remove();
+  // Never leave an overlay blocking the form if loading is interrupted.
+  const fallback = setTimeout(cleanup, 4000);
+  window.addEventListener('pageshow', event => { if (event.persisted) cleanup(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      wipe.classList.add('out');
+      setTimeout(() => { cleanup(); clearTimeout(fallback); }, 700);
+    }));
+  }, { once: true });
+})();
+</script>
 <header><div class="header-inner"><a class="brand" href="index.html" aria-label="arristix Startseite">arristix<span>.</span></a></div></header>
 <main>
   <section aria-labelledby="page-title">
