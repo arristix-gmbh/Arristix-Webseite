@@ -163,7 +163,7 @@
     transform: translateX(calc(var(--slot) * (100% + var(--gap)))) scale(var(--size));
     transition: transform .45s cubic-bezier(.2,.75,.25,1), opacity .3s, border-color .25s;
   }
-  .svc[data-active] { --size: 1; z-index: 1; border-color: rgba(17,17,19,.2); }
+  .svc[data-active] { --size: 1; z-index: 1; border-color: var(--pink); }
   .svc[data-distant] { opacity: 0; pointer-events: none; }
   .svc[data-wrap] { transition: none; }
   .svc::after {
@@ -172,7 +172,7 @@
     transform: translateX(-155%);
   }
   @media (hover: hover) {
-    .svc:hover { border-color: rgba(17,17,19,.32); }
+    .svc:not([data-active]):hover { border-color: rgba(17,17,19,.32); }
     .svc:hover::after { animation: service-shine .65s ease-out; }
   }
   @keyframes service-shine { to { transform: translateX(155%); } }
