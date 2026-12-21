@@ -79,7 +79,7 @@ legend, .question { font: 600 clamp(20px, 2.3vw, 26px)/1.3 Poppins, system-ui, s
     .progress { margin-bottom:16px; }
   }
   @media(max-height:500px) { #funnel > .offer-screen { padding-top:8px; } }
-  @media(min-width:600px) { .shell { border-inline:1px solid var(--line); background:var(--bg); } body { background:#f1edef; } }
+
   .hint { margin:-5px 0 12px; font-size:.92rem; color:var(--muted); }
   .error { color:#9a174a; margin:8px 0 0; }
   .inquiry-question .field { margin-top:13px; }
@@ -110,6 +110,36 @@ legend, .question { font: 600 clamp(20px, 2.3vw, 26px)/1.3 Poppins, system-ui, s
   #video-player iframe { border:0; width:100%; height:100%; }
   #vimeo-link { display:inline-block; padding-top:8px; font-size:.87rem; }
   @media(prefers-reduced-motion:reduce) { .video-card { transition:none; } }
+
+  @media (min-width:600px) {
+    .shell { width:min(100%,820px); padding-inline:clamp(26px,5vw,55px); }
+    #funnel > .screen, #complete { scrollbar-gutter:stable; }
+    .video-fact img { width:min(100%,170px); height:88px; }
+    .video-card { width:min(32%,230px, calc(36dvh * 9 / 16)); }
+    .project img { max-height:230px; }
+  }
+  @media (min-width:900px) {
+    .shell { width:min(100%,1140px); padding-block:clamp(24px,4vh,44px); }
+    #funnel > .offer-screen {
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+      gap:10px clamp(24px,5vw,68px); align-content:center; text-align:left; padding-top:0;
+    }
+    .offer-screen .eyebrow,.offer-screen h1,.offer-screen .lead,.offer-logos { grid-column:1; }
+    .offer-screen .eyebrow { margin:0; }
+    .offer-screen h1 { font-size:clamp(36px,4.2vw,62px); }
+    .offer-screen .lead { margin:0; }
+    .offer-screen .team-photo { grid-column:2; grid-row:1 / span 4; align-self:center; margin:0; }
+    .team-photo img { max-height:53dvh; }
+    .offer-logos { justify-content:flex-start; }
+    #next[data-intro] { width:auto; margin-inline-start:0; }
+    #funnel > .inquiry-question, #funnel > [aria-labelledby="contact"], #complete { width:min(100%,690px); }
+    .video-slider { max-width:900px; margin-inline:auto; }
+    .video-card { width:min(30%,255px, calc(45dvh * 9 / 16)); cursor:grab; }
+    .video-card:active { cursor:grabbing; }
+    #funnel > [aria-labelledby="references"] { display:grid; grid-template-columns:1fr 1fr; gap:14px 24px; align-content:start; }
+    #references, #funnel > [aria-labelledby="references"] blockquote { grid-column:1 / -1; }
+    #funnel > [aria-labelledby="references"] .project, #funnel > [aria-labelledby="references"] .logos { margin:0; }
+  }
 </style>
 </head>
 <body>
@@ -350,6 +380,20 @@ legend, .question { font: 600 clamp(20px, 2.3vw, 26px)/1.3 Poppins, system-ui, s
       showVideo(videoIndex + (dx < 0 ? 1 : -1));
     }
   }, { passive: true });
+  let dragStart;
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button === 0) dragStart = event.clientX;
+  });
+  track.addEventListener('pointerleave', () => { dragStart = undefined; });
+  track.addEventListener('dragstart', event => event.preventDefault());
+  track.addEventListener('pointerup', event => {
+    if (event.pointerType !== 'mouse' || dragStart === undefined) return;
+    const dx = event.clientX - dragStart;
+    dragStart = undefined;
+    if (Math.abs(dx) < 32) return;
+    suppressClickUntil = Date.now() + 400;
+    showVideo(videoIndex + (dx < 0 ? 1 : -1));
+  });
   track.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
